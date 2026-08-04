@@ -205,3 +205,12 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# FinAlly: the Next.js export is copied here for local runs and by the Docker
+# build. Keep the mount point tracked, never the build output.
+backend/static/*
+!backend/static/.gitkeep
+
+# FinAlly: runtime SQLite database. Keep the volume mount point tracked.
+db/*
+!db/.gitkeep

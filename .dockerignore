@@ -1,0 +1,41 @@
+# Keep the build context small and prevent host artifacts from leaking into the image.
+
+.git
+.github
+**/.claude
+.idea
+.vscode
+
+# Secrets — the container reads these at runtime via --env-file / env_file.
+.env
+.env.*
+!.env.example
+
+# Runtime database (the container uses the mounted volume instead).
+db/*.db
+db/*.db-journal
+db/*.db-wal
+db/*.db-shm
+
+# Docs and tests that the image does not need.
+planning
+test
+scripts
+README.md
+LICENSE
+CLAUDE.md
+
+# Frontend host artifacts — rebuilt inside stage 1.
+frontend/node_modules
+frontend/.next
+frontend/out
+frontend/tsconfig.tsbuildinfo
+
+# Backend host artifacts — reinstalled inside stage 2.
+backend/.venv
+backend/.uv-cache
+backend/.pytest_cache
+backend/.ruff_cache
+backend/tests
+**/__pycache__
+**/*.pyc

@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+/*
+  FinAlly terminal design tokens.
+
+  Chart palette is validated (dataviz validator, dark surface #0d1117):
+  CVD separation up/down ΔE 23.0 deutan for fills, 11.2 for ink — the green/red
+  poles are deliberately lightness-separated so the sign survives deuteranopia.
+  Every green/red mark also carries a signed number and a ▲/▼ glyph, so hue is
+  never the only channel.
+*/
+@theme {
+  --color-void: #0d1117;
+  --color-panel: #10161f;
+  --color-raised: #161d28;
+  --color-rule: #222c39;
+  --color-rule-strong: #2e3a49;
+
+  --color-ink: #e6edf3;
+  --color-dim: #8b949e;
+  --color-faint: #5b6672;
+
+  --color-up: #3fdd8f;
+  --color-up-fill: #1f8f5c;
+  --color-down: #ef5f72;
+  --color-down-fill: #c33b4e;
+
+  --color-accent: #ecad0a;
+  --color-blue: #209dd7;
+  --color-purple: #753991;
+  --color-purple-lift: #8d47ae;
+
+  --font-mono:
+    ui-monospace, 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* Numbers are the subject matter — they always get aligned tabular figures. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Panel eyebrow: the terminal's window title. */
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+/*
+  Price flash. Applied as a class on tick, removed after the animation so it can
+  re-trigger on the next tick.
+*/
+@keyframes flash-up {
+  from {
+    background-color: color-mix(in srgb, var(--color-up) 26%, transparent);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes flash-down {
+  from {
+    background-color: color-mix(in srgb, var(--color-down) 26%, transparent);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.flash-up {
+  animation: flash-up 500ms ease-out;
+}
+
+.flash-down {
+  animation: flash-down 500ms ease-out;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-up,
+  .flash-down,
+  .pulse-dot {
+    animation: none;
+  }
+}
+
+/* Terminal scrollbars — present but recessive. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-rule-strong);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
